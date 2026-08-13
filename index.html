@@ -1,13 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Rahul Rathod's Student Portal and portfolio">
+    <title>Student Portal | Rahul Rathod</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h1>Hello</h1>
-    <img src=""
+    <div class="page-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Student Portal</p>
+                <h1>Rahul Rathod</h1>
+                <p class="subtitle">Full Stack Developer • MCA Student • Building secure, fast, and practical web apps
+                </p>
+            </div>
+            <a class="cta" href="#contact">Get In Touch</a>
+        </header>
+
+        <nav class="nav">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <main>
+            <section class="hero card" id="about">
+                <div class="hero-copy">
+                    <p class="eyebrow">Profile Overview</p>
+                    <h2>I design and build real-world web platforms with clean UI and reliable backend logic.</h2>
+                    <p class="lead">
+                        Based in Surat, Gujarat, I focus on full stack development with FastAPI, React, MongoDB, Redis,
+                        and payment integrations. My work includes production-ready platforms for living, property, and
+                        AI tools.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button primary" href="#projects">View Projects</a>
+                        <a class="button secondary" href="#contact">Contact Me</a>
+                    </div>
+                    <div class="stats" id="stats">
+                        <article>
+                            <strong data-count="3">0</strong>
+                            <span>Projects</span>
+                        </article>
+                        <article>
+                            <strong data-count="6">0</strong>
+                            <span>Technologies</span>
+                        </article>
+                        <article>
+                            <strong data-count="2">0</strong>
+                            <span>Languages</span>
+                        </article>
+                    </div>
+                </div>
+
+                <aside class="profile-panel">
+                    <img class="profile-photo"
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+                        alt="Laptop workspace">
+                    <div class="info-grid">
+                        <div>
+                            <span>Location</span>
+                            <strong>Surat, Gujarat 394107</strong>
+                        </div>
+                        <div>
+                            <span>Phone</span>
+                            <strong>+91 9875231321</strong>
+                        </div>
+                        <div>
+                            <span>Email</span>
+                            <strong>rahulbhairathod001@gmail.com</strong>
+                        </div>
+                        <div>
+                            <span>Links</span>
+                            <strong>LinkedIn • GitHub</strong>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <section class="grid-2">
+                <article class="card featured">
+                    <p class="eyebrow">Featured Video</p>
+                    <h3>Quick portfolio intro</h3>
+                    <p>
+                        A short coding video to make the page feel more dynamic. You can replace it with your own intro
+                        clip later.
+                    </p>
+                    <div class="video-wrap">
+                        <iframe src="https://www.youtube.com/embed/5qap5aO4i9A?rel=0&modestbranding=1"
+                            title="Portfolio intro video"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                    </div>
+                </article>
+
+                <article class="card contact-card" id="contact">
+                    <p class="eyebrow">Connect</p>
+                    <h3>Open for internships, internships, and freelance work.</h3>
+                    <ul class="contact-list">
+                        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/rahulsh" target="_blank"
+                                rel="noreferrer">linkedin.com/in/rahulsh</a></li>
+                        <li><span>GitHub</span><a href="https://github.com/rahul11738" target="_blank"
+                                rel="noreferrer">github.com/rahul11738</a></li>
+                        <li><span>Portfolio</span><a href="https://www.gruvora.com/" target="_blank"
+                                rel="noreferrer">www.gruvora.com</a></li>
+                        <li><span>Property App</span><a href="https://www.gharsetu.com/" target="_blank"
+                                rel="noreferrer">www.gharsetu.com</a></li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="card section" id="projects">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Projects</p>
+                        <h3>Live products and build experience</h3>
+                    </div>
+                    <p class="section-note">Real deployment, secure auth, APIs, payment integration, and scalable
+                        backend systems.</p>
+                </div>
+                <div class="project-grid" id="projectGrid"></div>
+            </section>
+
+            <section class="card section" id="skills">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Skills</p>
+                        <h3>Tools and strengths</h3>
+                    </div>
+                </div>
+                <div class="skill-cloud" id="skillCloud"></div>
+            </section>
+
+            <section class="grid-2">
+                <article class="card section">
+                    <p class="eyebrow">Achievements</p>
+                    <ul class="timeline compact">
+                        <li>Launched Gruvora Living as a live platform with 50+ active users.</li>
+                        <li>Achieved trademark registration and MSME certification for Gruvora Living.</li>
+                        <li>Built production systems with auth, APIs, realtime chat, payments, and webhook verification.
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="card section">
+                    <p class="eyebrow">Certificates</p>
+                    <ul class="timeline compact">
+                        <li>Data Structures and Algorithms (DSA) - Apna College</li>
+                        <li>Full Stack Web Development - Apna College</li>
+                        <li>HonCommunication Skills for Career Development - Lovely Professional University</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="card section" id="education">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Education</p>
+                        <h3>Academic background</h3>
+                    </div>
+                </div>
+                <div class="education-grid">
+                    <article>
+                        <h4>Lovely Professional University</h4>
+                        <p>Master of Computer Applications</p>
+                        <span>2025 - 2027 • CGPA 7.3</span>
+                    </article>
+                    <article>
+                        <h4>Veer Narmad South Gujarat University</h4>
+                        <p>Bachelor of Computer Applications</p>
+                        <span>2022 - 2025 • CGPA 7.26</span>
+                    </article>
+                    <article>
+                        <h4>J. V. Modern School</h4>
+                        <p>12th - Percentage 91%</p>
+                        <span>2021 - 2022 • Surat, Gujarat</span>
+                    </article>
+                    <article>
+                        <h4>J. V. Modern School</h4>
+                        <p>10th - Percentage 72.50%</p>
+                        <span>2019 - 2020 • Surat, Gujarat</span>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Built as a student portfolio portal for Rahul Rathod.</p>
+            <p id="year"></p>
+        </footer>
+    </div>
+
+    <script src="ES6.js"></script>
 </body>
+
 </html>

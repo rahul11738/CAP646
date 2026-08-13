@@ -1,80 +1,3 @@
-/*function findLargest(...numbers) {
-    return Math.max(...numbers);
-}
-
-console.log(findLargest(12, 45, 7, 89, 23));
-console.log(findLargest(5, 99, 34, 67, 10, 150));
-console.log(findLargest(1000, 2500, 1800, 3200, 2900));
-
-let fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes"];
-
-let result = fruits.slice(1, 4);
-
-console.log(result);
-console.log(fruits);*/
-
-//Arrow Fuctions: Short Cut / One Line Function of the traditional function
-
-/*const add = (a, b) => a + b;
-
-console.log(`SUM OF 5 and 10 is: ${add(5, 10, 15, 20)}`);
-
-// adding multiple numbers using rest operator and reduce method
-const addMultiple = (...numbers) => numbers.reduce((acc, curr) => acc + curr, 0);
-
-console.log(`SUM OF 5, 10, 15 and 20 is: ${addMultiple(5, 10, 15, 20)}`);
-
-//finding largest number using rest operator and Math.max method
-const largestNumber = (...numbers) => Math.max(...numbers);
-
-console.log(`Largest number among 5, 10, 15 and 20 is: ${largestNumber(5, 10, 15, 20)}`);
-
-const cars = ['BMW', 'Audi', 'Mercedes', 'Toyota', 'Honda'];
-
-console.log(`Cars are: ${cars}`);
-
-cars.push('Ford');
-console.log(`Cars after adding Ford are: ${cars}`);
-
-cars.pop();
-console.log(`Cars after removing last car are: ${cars}`);
-
-const slicedCars = cars.slice(1, 4);
-console.log(`Cars using slice(1,4): ${slicedCars}`);
-console.log(`Original array after slice: ${cars}`);
-
-const splicedCars = cars.splice(1, 2, 'Kia', 'Hyundai');
-console.log(`Removed cars using splice: ${splicedCars}`);
-console.log(`Array after splice: ${cars}`);*/
-
-/*const name = "Rahul Rathod";
-
-const [firstName, lastName] = name.split(" ");
-
-console.log(`First Name: ${firstName}`);
-console.log(`Last Name: ${lastName}`);*/
-
-/*const name = "Rahul Rathod";
-
-const reversed = name.split("").reverse().join("");
-
-console.log(reversed);*/
-
-/*const students=[
-    {name:"Rahul", age:20 , grade:"A"},
-    {name:"Ramesh", age:22, grade:"B"},
-    {name:"Suresh", age:21, grade:"A"},
-    {name:"Mahesh", age:23, grade:"B"}
-];
-
-const totalAge = students.reduce((sum, student) => {
-    return sum + student.age;
-}, 0);
-
-const averageAge = totalAge / students.length;
-
-console.log("Average Age:", averageAge);*/
-
 const studs = [
     {
         name: "Rahul",
@@ -93,16 +16,153 @@ const studs = [
             english: 91
         },
         rollNo: 102
-    },
-    {
-        name: "Amit",
-        marks: {
-            math: 78,
-            science: 84,
-            english: 76
-        },
-        rollNo: 103
     }
 ];
+
+const projects = [
+    {
+        name: "Gruvora Living",
+        period: "Jul 2026 - Present",
+        summary: "A production-ready booking platform with secure auth, real-time chat, PhonePe payments, and webhook verification.",
+        tech: ["HTML", "CSS", "JavaScript", "FastAPI", "Redis"],
+        link: "https://www.gruvora.com/"
+    },
+    {
+        name: "Gharsetu",
+        period: "Apr 2026 - May 2026",
+        summary: "A real-estate SaaS platform with FastAPI NLP search, property discovery, and Redis caching for performance.",
+        tech: ["React", "FastAPI", "MongoDB", "Redis"],
+        link: "https://www.gharsetu.com/"
+    },
+    {
+        name: "VaaniX AI",
+        period: "Jan 2026 - Feb 2026",
+        summary: "A conversational AI workspace for code generation, document analysis, multilingual interactions, and workflow assistance.",
+        tech: ["TypeScript", "Python", "MongoDB", "FastAPI"],
+        link: "https://www.vaanix.in/"
+    }
+];
+
+const skills = [
+    "Python",
+    "JavaScript",
+    "C/C++",
+    "FastAPI",
+    "React.js",
+    "MongoDB",
+    "Redis",
+    "Tailwind CSS",
+    "Socket.IO",
+    "Payment Gateway Integration",
+    "Critical Thinking",
+    "Problem Solving"
+];
+
+const projectGrid = document.querySelector("#projectGrid");
+const skillCloud = document.querySelector("#skillCloud");
+const year = document.querySelector("#year");
+const statNodes = document.querySelectorAll("[data-count]");
+
+const buildProjects = () => {
+    if (!projectGrid) {
+        return;
+    }
+
+    projectGrid.innerHTML = projects
+        .map((project) => `
+            <article class="project-card reveal">
+                <p class="eyebrow">${project.period}</p>
+                <h4>${project.name}</h4>
+                <p>${project.summary}</p>
+                <div class="tags">
+                    ${project.tech.map((tech) => `<span>${tech}</span>`).join("")}
+                </div>
+                <p style="margin-top: 16px;"><a href="${project.link}" target="_blank" rel="noreferrer">Open live site</a></p>
+            </article>
+        `)
+        .join("");
+};
+
+const buildSkills = () => {
+    if (!skillCloud) {
+        return;
+    }
+
+    skillCloud.innerHTML = skills.map((skill) => `<span class="reveal">${skill}</span>`).join("");
+};
+
+const animateCounter = (element) => {
+    const target = Number(element.dataset.count || 0);
+    const duration = 900;
+    const startTime = performance.now();
+
+    const tick = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        element.textContent = Math.floor(progress * target).toString();
+
+        if (progress < 1) {
+            requestAnimationFrame(tick);
+        } else {
+            element.textContent = target.toString();
+        }
+    };
+
+    requestAnimationFrame(tick);
+};
+
+const revealOnScroll = () => {
+    const elements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    elements.forEach((element) => observer.observe(element));
+};
+
+const highlightNav = () => {
+    const navLinks = document.querySelectorAll(".nav a");
+    const sections = Array.from(navLinks)
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+    const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+                return;
+            }
+
+            navLinks.forEach((link) => link.classList.remove("active"));
+            const activeLink = document.querySelector(`.nav a[href="#${entry.target.id}"]`);
+
+            if (activeLink) {
+                activeLink.classList.add("active");
+            }
+        });
+    }, {
+        threshold: 0.35
+    });
+
+    sections.forEach((section) => navObserver.observe(section));
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    buildProjects();
+    buildSkills();
+    revealOnScroll();
+    highlightNav();
+    statNodes.forEach(animateCounter);
+
+    if (year) {
+        year.textContent = `Updated ${new Date().getFullYear()}`;
+    }
+});
 
 
